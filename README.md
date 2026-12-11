@@ -2,10 +2,6 @@
 
 Transforme o seu projeto em um vídeo de apresentação conversando com o [Claude Code](https://claude.com/claude-code). Você mostra o sistema do jeito que quiser, o Claude escreve o roteiro, monta as cenas, grava a narração e entrega o `.mp4`.
 
-![Quadros do vídeo de exemplo](docs/exemplo.jpg)
-
-*Quadros do vídeo de exemplo, de um sistema fictício.*
-
 ## O que o vídeo tem
 
 - Narração em português (ou outro idioma), com trilha e efeitos sonoros.
