@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+models/
+__pycache__/
+
+# Material de quem usa a ferramenta: telas e gravações podem ter dados privados.
+entrada/*
+!entrada/LEIA-ME.txt
+projetos/
+
+build/
+*.mp4
+*.local.json

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agenda Fácil (sistema fictício)</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <nav>
+      <h1>Agenda Fácil</h1>
+      <a class="on">Agenda</a>
+      <a>Pacientes</a>
+      <a>Lembretes</a>
+      <a>Relatórios</a>
+    </nav>
+    <main>
+      <h2>Agenda de amanhã</h2>
+      <p class="sub">Clínica Exemplo · Unidade Centro</p>
+      <div class="card form">
+        <div><label for="nome">Nome do paciente</label><input id="nome" placeholder="Quem vai ser atendido?" /></div>
+        <div><label>Horário</label><select><option>14:30</option></select></div>
+        <div><label>Profissional</label><select><option>Dra. Paula Reis</option></select></div>
+        <button id="marcar">Marcar consulta</button>
+      </div>
+      <div class="card">
+        <table id="lista">
+          <thead><tr><th>Horário</th><th>Paciente</th><th>Profissional</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr><td>08:30</td><td>Carlos Nunes</td><td>Dra. Paula Reis</td><td><span class="tag">Confirmado</span></td></tr>
+            <tr><td>09:15</td><td>Fernanda Alves</td><td>Dr. Ivo Prado</td><td><span class="tag">Confirmado</span></td></tr>
+            <tr><td>10:00</td><td>João Martins</td><td>Dra. Paula Reis</td><td><span class="tag wait">Aguardando</span></td></tr>
+            <tr><td>11:45</td><td>Luana Costa</td><td>Dr. Ivo Prado</td><td><span class="tag">Confirmado</span></td></tr>
+            <tr id="vaga"><td>16:00</td><td>Pedro Sales</td><td>Dra. Paula Reis</td><td><span class="tag wait">Aguardando</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <script>
+      document.getElementById("marcar").addEventListener("click", () => {
+        const name = document.getElementById("nome").value || "Paciente";
+        const row = document.createElement("tr");
+        row.className = "novo";
+        row.innerHTML = '<td>14:30</td><td></td><td>Dra. Paula Reis</td><td><span class="tag">Confirmado</span></td>';
+        row.children[1].textContent = name;
+        document.getElementById("vaga").before(row);
+        document.getElementById("nome").value = "";
+      });
+    </script>
+  </body>
+</html>

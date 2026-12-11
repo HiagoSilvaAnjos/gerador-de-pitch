@@ -1,0 +1,13 @@
+{
+  "name": "video-de-sistema",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "exemplo": "node motor/capturar.mjs exemplo && node motor/gerar.mjs exemplo"
+  },
+  "dependencies": {
+    "@fontsource/mulish": "^5.3.1",
+    "lucide-static": "^0.577.0",
+    "playwright": "^1.65.1"
+  }
+}

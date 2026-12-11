@@ -1,0 +1,2 @@
+Coloque aqui os prints, a gravação de tela, o logo e os vídeos de exemplo.
+Nada desta pasta vai para o git.

@@ -1,0 +1,125 @@
+@font-face { font-family: Mulish; font-weight: 400; src: url("/node_modules/@fontsource/mulish/files/mulish-latin-400-normal.woff2"); }
+@font-face { font-family: Mulish; font-weight: 600; src: url("/node_modules/@fontsource/mulish/files/mulish-latin-600-normal.woff2"); }
+@font-face { font-family: Mulish; font-weight: 700; src: url("/node_modules/@fontsource/mulish/files/mulish-latin-700-normal.woff2"); }
+@font-face { font-family: Mulish; font-weight: 800; src: url("/node_modules/@fontsource/mulish/files/mulish-latin-800-normal.woff2"); }
+@font-face { font-family: Mulish; font-weight: 900; src: url("/node_modules/@fontsource/mulish/files/mulish-latin-900-normal.woff2"); }
+
+/* As três primeiras cores vêm de "marca.cores" no video.json. */
+:root {
+  --brand: #1d3fd1;
+  --accent: #46feda;
+  --ink: #0b1348;
+  --gray: #5c6a78;
+  --soft: #f4f6f9;
+  --red: #d63a4a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+body { font-family: Mulish, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+svg { display: block; }
+
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.abs { position: absolute; }
+.center { position: absolute; left: 0; right: 0; text-align: center; }
+.light { background: var(--soft); }
+.white { background: #fff; }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); }
+.accent-glow { width: 900px; height: 700px; right: -250px; top: -320px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.brand-glow { width: 1000px; height: 700px; left: -320px; top: 700px; background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.problem-glow { width: 1000px; height: 700px; left: 460px; top: 300px; background: color-mix(in srgb, var(--red) 13%, transparent); }
+.dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1.6px, transparent 1.8px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+}
+.word { display: inline-block; white-space: pre; padding-bottom: .08em; }
+
+/* Gancho */
+.hook-small { top: 345px; font-size: 56px; font-weight: 600; color: var(--gray); }
+.hook-big { top: 455px; padding: 0 150px; font-size: 108px; font-weight: 900; line-height: 1.16; letter-spacing: -3px; }
+.hook-big .accent {
+  color: var(--brand);
+  background: linear-gradient(transparent 70%, color-mix(in srgb, var(--accent) 60%, transparent) 70% 90%, transparent 90%);
+}
+.company-name { font-size: 54px; font-weight: 900; color: var(--gray); }
+.ghost {
+  position: absolute; display: flex; align-items: center; gap: 16px; padding: 18px 26px;
+  border: 1px solid #e2e5f0; border-radius: 18px; background: #fff; box-shadow: 0 16px 38px rgba(11,19,72,.09);
+  color: var(--gray); font-size: 24px; font-weight: 700; white-space: nowrap;
+}
+.ghost .q { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--ink); font-size: 24px; font-weight: 900; }
+
+/* Problema */
+.window { position: absolute; border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 26px 60px rgba(11,19,72,.16), 0 0 0 1px rgba(11,19,72,.08); }
+.window .bar { height: 52px; background: #e7eaf2; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+.window .dot { width: 13px; height: 13px; border-radius: 50%; background: #bfc5d4; }
+.window .tab { margin-left: 12px; font-size: 20px; font-weight: 800; color: #3c4257; white-space: nowrap; }
+.window .body { padding: 22px 26px; }
+.field { height: 52px; border: 2px solid #d4d9e6; border-radius: 10px; display: flex; align-items: center; padding: 0 16px; font-size: 21px; font-weight: 600; color: #4a5068; margin-bottom: 14px; white-space: nowrap; overflow: hidden; }
+.sheet-window { z-index: 10; box-shadow: 0 36px 80px rgba(11,19,72,.26), 0 0 0 3px #1d6f42; }
+.sheet-window .bar { background: #1d6f42; }
+.sheet-window .dot { background: rgba(255,255,255,.45); }
+.sheet-window .tab { color: #fff; font-size: 22px; }
+.sheet-window .body { padding: 0; }
+.sheet-window table { width: 100%; border-collapse: collapse; font-size: 23px; font-weight: 600; white-space: nowrap; }
+.sheet-window th { background: #eaf3ed; font-weight: 800; text-align: left; padding: 0 18px; height: 60px; border: 1px solid #d5e0d8; }
+.sheet-window td { padding: 0 18px; height: 61px; border: 1px solid #e0e6e2; }
+.sticker { position: absolute; z-index: 20; padding: 12px 26px; border-radius: 40px; background: var(--red); color: #fff; font-size: 32px; font-weight: 800; box-shadow: 0 14px 30px rgba(120,20,40,.3); white-space: nowrap; }
+.problem-title { top: 66px; font-size: 86px; font-weight: 900; letter-spacing: -2px; }
+.problem-title em { font-style: normal; color: var(--red); }
+
+/* Nome do sistema */
+.logo { left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 34px; font-weight: 800; letter-spacing: -3px; white-space: nowrap; }
+.logo .first { color: var(--brand); }
+.logo .rest { color: var(--gray); font-weight: 600; }
+.tagline { font-size: 50px; font-weight: 600; color: var(--gray); }
+.tagline b { color: var(--brand); font-weight: 800; }
+.companies { top: 880px; font-size: 30px; font-weight: 700; color: var(--gray); letter-spacing: 1px; }
+.pills { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; gap: 24px; }
+.pill { display: flex; align-items: center; gap: 12px; padding: 19px 28px; border-radius: 60px; background: #fff; border: 2px solid color-mix(in srgb, var(--brand) 14%, #fff); box-shadow: 0 12px 30px rgba(11,19,72,.10); font-size: 28px; font-weight: 800; white-space: nowrap; }
+.pill svg { width: 32px; height: 32px; color: var(--brand); }
+
+/* Cabeçalho das cenas do produto */
+.head { position: absolute; left: 160px; right: 160px; top: 52px; }
+.kicker { min-height: 34px; font-size: 25px; font-weight: 900; letter-spacing: 5px; color: color-mix(in srgb, var(--accent) 40%, var(--ink)); text-transform: uppercase; margin-bottom: 8px; }
+.title { font-size: 62px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; white-space: nowrap; }
+.title b { color: var(--brand); font-weight: 900; }
+
+/* Janela do navegador com a captura */
+.stage3d { position: absolute; left: 160px; top: 240px; width: 1600px; height: 800px; perspective: 1800px; }
+.browser { position: absolute; inset: 0; border-radius: 22px; background: #fff; overflow: hidden; box-shadow: 0 50px 110px rgba(11,19,72,.20), 0 0 0 1px rgba(11,19,72,.09); transform-origin: 50% 60%; }
+.chrome { height: 48px; background: #e9edf7; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.chrome i { width: 13px; height: 13px; border-radius: 50%; background: #c5cbdc; }
+.chrome span { margin-left: 20px; background: #fff; border-radius: 8px; padding: 5px 22px; font-size: 17px; color: #6b728a; font-weight: 600; }
+.viewport { position: relative; width: 1600px; height: 752px; overflow: hidden; background: #fff; }
+.camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.camera img { position: absolute; left: 0; top: 0; }
+.typed { position: absolute; z-index: 2; background: #fff; border-radius: 6px; color: #0b0d17; white-space: nowrap; overflow: hidden; }
+
+.cursor { position: absolute; width: 54px; height: 54px; z-index: 40; fill: var(--ink); filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); opacity: 0; }
+.ripple { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); z-index: 39; opacity: 0; }
+.ring { position: absolute; border: 4px solid var(--brand); border-radius: 12px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 34px color-mix(in srgb, var(--accent) 70%, transparent); opacity: 0; }
+
+/* Aviso flutuante */
+.float { position: absolute; top: 895px; display: flex; align-items: center; gap: 22px; padding: 24px 36px; border-radius: 22px; background: #fff; color: #000; border: 3px solid #000; box-shadow: 0 24px 56px rgba(11,19,72,.22); z-index: 30; white-space: nowrap; opacity: 0; }
+.float .ico { width: 52px; height: 52px; display: grid; place-items: center; }
+.float .ico svg { width: 48px; height: 48px; }
+.float strong { display: block; font-size: 34px; font-weight: 900; }
+.float small { display: block; font-size: 23px; font-weight: 600; margin-top: 3px; }
+
+/* Automação passo a passo */
+.steps { position: absolute; left: 110px; top: 310px; width: 580px; display: flex; flex-direction: column; gap: 28px; }
+.step { display: flex; align-items: center; gap: 24px; height: 134px; padding: 0 30px; border-radius: 26px; background: #fff; border: 3px solid #e3e6f0; color: #8a93a5; font-size: 31px; font-weight: 800; white-space: nowrap; }
+.step .ico { flex: none; width: 74px; height: 74px; border-radius: 20px; display: grid; place-items: center; background: #eef0f6; color: #9aa2b4; }
+.step .ico svg { width: 40px; height: 40px; }
+.step.on { border-color: var(--brand); color: var(--ink); box-shadow: 0 20px 46px color-mix(in srgb, var(--brand) 15%, transparent); }
+.step.on .ico { background: var(--brand); color: #fff; }
+.bot { position: absolute; left: 760px; top: 250px; width: 1000px; height: 780px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px rgba(11,19,72,.22), 0 0 0 1px rgba(11,19,72,.1); }
+.bot .bar { height: 72px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: color-mix(in srgb, var(--brand) 11%, #fff); }
+.bot .bar svg { width: 38px; height: 38px; color: var(--brand); }
+.bot .bar b { font-size: 24px; font-weight: 900; white-space: nowrap; }
+.bot .page { position: relative; width: 1000px; height: 708px; overflow: hidden; background: #fff; }
+.bot .shot { position: absolute; left: 0; top: 0; width: 1000px; }
+.bot .scan { position: absolute; left: 0; right: 0; height: 7px; background: var(--accent); box-shadow: 0 0 34px 14px color-mix(in srgb, var(--accent) 60%, transparent); opacity: 0; }

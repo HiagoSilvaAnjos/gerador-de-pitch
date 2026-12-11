@@ -1,0 +1,23 @@
+{
+  "base": "sistema",
+  "largura": 1440,
+  "telas": [
+    {
+      "nome": "agenda",
+      "url": "agenda.html",
+      "altura": 900,
+      "alvos": { "campo": "#nome", "botao": "#marcar", "lista": "#lista" }
+    },
+    {
+      "nome": "marcado",
+      "antes": [{ "preencher": ["#nome", "Beatriz Lima"] }, { "clicar": "#marcar" }],
+      "alvos": { "novo": "tr.novo" }
+    },
+    {
+      "nome": "lembretes",
+      "url": "lembretes.html",
+      "altura": 1100,
+      "alvos": {}
+    }
+  ]
+}

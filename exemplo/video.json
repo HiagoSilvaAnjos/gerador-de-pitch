@@ -1,0 +1,90 @@
+{
+  "arquivo": "agenda-facil",
+  "marca": {
+    "nome": "Agenda Fácil",
+    "empresa": "Clínica Exemplo",
+    "cores": { "principal": "#1d3fd1", "destaque": "#46feda", "texto": "#0b1348" }
+  },
+  "voz": { "nome": "pt-BR-ThalitaMultilingualNeural", "velocidade": "+5%" },
+  "cenas": [
+    {
+      "id": "gancho",
+      "tipo": "gancho",
+      "narracao": "Na Clínica Exemplo, quantos pacientes faltam porque ninguém conseguiu avisar?",
+      "linha": "Na Clínica Exemplo,",
+      "pergunta": "quantos pacientes <em>faltam</em> porque ninguém avisou?",
+      "quandoPergunta": "quantos",
+      "flutuantes": ["Paciente novo", "Retorno", "Remarcação", "Encaixe", "Exame"]
+    },
+    {
+      "id": "problema",
+      "tipo": "problema",
+      "narracao": "Antes, era agenda de papel, ligação um por um e uma planilha que ninguém atualizava.",
+      "titulo": "Tudo era <em>manual</em>",
+      "janelas": [
+        { "nome": "Agenda de papel", "linhas": ["09:00 Maria?", "09:00 João (encaixe)"], "quando": "agenda" },
+        { "nome": "Telefone", "linhas": ["3 chamadas perdidas", "Ligar de novo"], "quando": "ligação" },
+        { "nome": "Bilhete", "linhas": ["Avisar o Pedro!"], "quando": "um por um" },
+        { "nome": "Mensagens", "linhas": ["Que horas era mesmo?"], "quando": "por um" }
+      ],
+      "planilha": {
+        "nome": "pacientes.xlsx",
+        "colunas": ["Paciente", "Consulta", "Avisado?"],
+        "linhas": [["Carlos", "08:30", "?"], ["Fernanda", "09:15", "ligar"], ["João", "10:00", "não atendeu"], ["Luana", "11:45", "?"]],
+        "quando": "planilha"
+      },
+      "etiquetas": [
+        { "texto": "ligar um por um", "quando": "um por um" },
+        { "texto": "quem confirmou?", "quando": "ninguém" }
+      ]
+    },
+    {
+      "id": "revelacao",
+      "tipo": "revelacao",
+      "narracao": "Por isso nasceu o Agenda Fácil: a agenda da clínica em um só lugar.",
+      "slogan": "A agenda da clínica <b>em um só lugar</b>",
+      "quandoSlogan": "a agenda da",
+      "recursos": [
+        { "icone": "calendar", "texto": "Agenda" },
+        { "icone": "bell", "texto": "Lembretes" },
+        { "icone": "check-check", "texto": "Confirmações" }
+      ]
+    },
+    {
+      "id": "marcar",
+      "tipo": "tela",
+      "narracao": "Para marcar uma consulta, digite o nome do paciente e clique uma vez. O horário já aparece confirmado.",
+      "rotulo": "Agenda",
+      "titulo": "Marcou, <b>está confirmado.</b>",
+      "imagem": "telas/agenda.png",
+      "momentos": [
+        { "quando": "marcar", "foco": "lista", "zoom": 1.1 },
+        { "quando": "digite", "foco": "campo", "digitar": { "alvo": "campo", "texto": "Beatriz Lima" } },
+        { "quando": "clique", "foco": "botao", "clicar": "botao" },
+        { "quando": "O horário", "trocar": "telas/marcado.png", "foco": "novo", "zoom": 1.15, "destacar": "novo" },
+        { "quando": "confirmado", "aviso": { "icone": "check", "titulo": "Consulta confirmada", "texto": "Sem ligar para ninguém" } }
+      ]
+    },
+    {
+      "id": "lembretes",
+      "tipo": "passos",
+      "narracao": "E o sistema avisa sozinho: escolhe quem tem consulta amanhã, envia a mensagem e guarda a resposta.",
+      "rotulo": "Lembretes automáticos",
+      "titulo": "O paciente é avisado <b>sem ninguém ligar.</b>",
+      "janela": "Assistente de lembretes",
+      "imagem": "telas/lembretes.png",
+      "passos": [
+        { "icone": "calendar-search", "texto": "Escolhe quem avisar", "quando": "escolhe" },
+        { "icone": "send", "texto": "Envia a mensagem", "quando": "envia" },
+        { "icone": "check-check", "texto": "Guarda a resposta", "quando": "guarda" }
+      ]
+    },
+    {
+      "id": "final",
+      "tipo": "final",
+      "narracao": "Agenda Fácil. Menos telefone, e mais pacientes atendidos.",
+      "slogan": "Menos telefone. <b>Mais pacientes atendidos.</b>",
+      "quandoSlogan": "Menos"
+    }
+  ]
+}
