@@ -1,2 +1,3 @@
-Coloque aqui os prints, a gravação de tela, o logo e os vídeos de exemplo.
+Coloque aqui os prints, a gravação de tela, os documentos, o logo e os vídeos de referência.
+Links (do sistema ou do YouTube) é só colar na conversa com o Claude.
 Nada desta pasta vai para o git.

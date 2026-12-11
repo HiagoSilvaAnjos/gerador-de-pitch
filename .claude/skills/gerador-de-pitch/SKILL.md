@@ -1,9 +1,9 @@
 ---
-name: video-de-sistema
-description: Cria um vídeo de apresentação narrado, com animações e trilha, de um sistema ou aplicativo, a partir de prints, de um vídeo ou do acesso a ele. Use quando a pessoa pedir um vídeo, demo, apresentação ou propaganda do sistema, produto ou projeto dela.
+name: gerador-de-pitch
+description: Cria um vídeo de pitch narrado, com animações e trilha, de um sistema, aplicativo ou projeto, a partir do código, de um link, de prints, de gravações, de documentos e de vídeos de referência (inclusive do YouTube). Use quando a pessoa pedir um vídeo, pitch, demo, apresentação ou propaganda do sistema, produto ou projeto dela.
 ---
 
-# Vídeo de sistema
+# Gerador de pitch
 
 Você vai produzir um vídeo 1920x1080 de 45 a 120 segundos: narração, telas reais do sistema com câmera, cursor e destaques, trilha e efeitos. O motor está em `motor/` e lê um único arquivo de roteiro, o `video.json`. O formato completo está em [formato.md](formato.md); leia antes de escrever o roteiro. Há um projeto pronto em `exemplo/`.
 
@@ -24,28 +24,54 @@ Se faltar o ffmpeg, explique como instalar (`winget install ffmpeg`, `brew insta
 
 ## 2. Entender o sistema
 
-Peça o que faltar, de uma vez só e sem formulário longo:
+Aceite tudo o que a pessoa tiver; quanto mais contexto, mais fiel o vídeo. Ela pode mandar várias coisas juntas:
 
-1. **O sistema:** pelo menos uma destas opções.
-   - **Acesso:** o endereço dele rodando (local ou na internet).
-   - **Prints:** imagens das telas, que a pessoa coloca em `entrada/`.
-   - **Vídeo:** uma gravação de tela, em `entrada/`.
-   - O código do sistema, se ela quiser mostrar, ajuda a entender as funções.
-2. **O básico:** nome do sistema, nome da empresa, quem vai assistir, como o trabalho era feito antes e o que ela mais quer destacar.
-3. **Estilo:** o padrão deste projeto, ou vídeos de exemplo que ela goste.
-4. **Opcional:** logo, cores, duração desejada.
+| Ela manda | O que fazer |
+|---|---|
+| A pasta do projeto (o código) | Ler para entender o sistema (veja abaixo) |
+| O endereço do sistema rodando | Fotografar as telas (passo 4) |
+| Link do site ou da documentação do produto | Abrir e ler |
+| Prints | Abrir cada um; podem virar telas do vídeo |
+| Gravação de tela | `motor/referencia.py`, para ver o fluxo e ouvir a fala |
+| Documentos (manual, processo, proposta) | PDF, texto e imagem: ler direto. Word, PowerPoint e Excel: `motor/documentos.py` |
+| Vídeos de referência (link do YouTube ou arquivo) | `motor/referencia.py` e fazer no mesmo estilo (veja abaixo) |
 
-Se ela deu uma gravação ou vídeos de exemplo, olhe-os:
+Os arquivos ficam em `entrada/`, ou em qualquer caminho que ela indicar.
 
 ```bash
-.venv/Scripts/python motor/referencia.py entrada/exemplo.mp4 projetos/<nome>/referencia
+.venv/Scripts/python motor/documentos.py entrada/manual.docx entrada/apresentacao.pptx
+.venv/Scripts/python motor/referencia.py entrada/gravacao.mp4 projetos/<nome>/gravacao
 ```
 
-Abra `folha.jpg` e `fala.txt`. De um exemplo, aproveite o ritmo, a ordem das ideias e o tom, e não copie textos nem imagens. De uma gravação do sistema, descubra as telas e o fluxo; os quadros em `quadros/` podem virar telas do vídeo. Se ela mandar um link de vídeo que você não consegue assistir, peça o arquivo.
+De uma gravação do sistema, os quadros em `quadros/` podem virar telas do vídeo.
+
+Depois de olhar o material, pergunte de uma vez só o que ele não respondeu: nome do sistema e da empresa, quem vai assistir, como o trabalho era feito antes, o que ela mais quer destacar, e se tem vídeo de referência, logo, cores ou duração em mente.
+
+### Quando ela mostra o código do projeto
+
+Ela pode dizer o caminho da pasta, ou abrir o Claude Code com `claude --add-dir <pasta-do-projeto>`.
+
+- Leia o README, a documentação, as páginas ou rotas, os textos das telas e os dados de exemplo. Daí saem os nomes reais das funções, o fluxo de uso, as cores e o logo.
+- Confira no código antes de afirmar na narração que o sistema faz algo.
+- Para capturar as telas, você pode rodar o sistema, com o ok dela: siga as instruções do projeto, use um banco separado com dados fictícios e portas diferentes das que ela já usa, e pare só o que você iniciou.
+- Só leia o projeto. Não altere nem faça commit nele, e não copie código, `.env` ou chaves para cá.
+
+### Vídeos de referência
+
+```bash
+.venv/Scripts/python motor/referencia.py "https://www.youtube.com/watch?v=..." projetos/<nome>/referencia-1
+.venv/Scripts/python motor/referencia.py entrada/exemplo.mp4 projetos/<nome>/referencia-2
+```
+
+O link é baixado só para a análise e apagado em seguida. Se falhar (vídeo privado ou bloqueado), peça o arquivo; não tente contornar.
+
+Abra as imagens `folha-*.jpg` e o `fala.txt` de cada um e anote: a ordem das ideias, quanto dura cada parte, o ritmo dos cortes, como textos e telas entram, as cores e o tom da voz. Para um detalhe, abra a imagem em `quadros/`. Diga à pessoa em poucas linhas o que vai aproveitar e faça o vídeo dela nessa estrutura: ordem e duração das cenas, cores, voz e, se o estilo padrão não der conta, tipos de cena próprios em `cenas.js`.
+
+Copie o jeito, não o conteúdo: nada de textos, imagens, música ou marca do vídeo de referência. Sem referência, use o estilo padrão.
 
 ## 3. Escrever o roteiro e mostrar antes de montar
 
-Estrutura padrão (adapte ao sistema):
+Estrutura padrão (adapte ao sistema, ou siga a do vídeo de referência):
 
 | Ordem | Tipo | O que faz | Duração |
 |---|---|---|---|

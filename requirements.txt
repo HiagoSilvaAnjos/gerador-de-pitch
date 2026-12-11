@@ -3,3 +3,4 @@ numpy
 scipy
 soundfile
 faster-whisper
+yt-dlp[default]

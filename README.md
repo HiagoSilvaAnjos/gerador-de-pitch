@@ -1,6 +1,6 @@
-# Vídeo de Sistema
+# Gerador de Pitch
 
-Gere um vídeo de apresentação do seu sistema conversando com o [Claude Code](https://claude.com/claude-code). Você mostra o sistema, o Claude escreve o roteiro, monta as cenas, grava a narração e entrega o `.mp4`.
+Transforme o seu projeto em um vídeo de apresentação conversando com o [Claude Code](https://claude.com/claude-code). Você mostra o sistema do jeito que quiser, o Claude escreve o roteiro, monta as cenas, grava a narração e entrega o `.mp4`.
 
 ![Quadros do vídeo de exemplo](docs/exemplo.jpg)
 
@@ -13,33 +13,40 @@ Gere um vídeo de apresentação do seu sistema conversando com o [Claude Code](
 - Cenas prontas: pergunta de abertura, "como era antes", apresentação do sistema, funcionalidades, automação passo a passo e encerramento.
 - 1920×1080, com a duração que você pedir.
 
-## Como usar
+## Começar
 
-Você precisa de [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org) 20 ou mais novo, [Python](https://python.org) 3.10 ou mais novo e [ffmpeg](https://ffmpeg.org).
+Você precisa de [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org) 22 ou mais novo, [Python](https://python.org) 3.10 ou mais novo e [ffmpeg](https://ffmpeg.org).
 
 ```bash
-git clone <endereço-deste-repositório>
-cd video-de-sistema
+git clone https://github.com/HiagoSilvaAnjos/gerador-de-pitch.git
+cd gerador-de-pitch
 claude
 ```
 
-Depois é só pedir. Por exemplo:
+Depois é só pedir. Na primeira vez, o Claude instala o que faltar.
 
-> Faça um vídeo do meu sistema. Ele está rodando em http://localhost:3000
+## O que você pode mandar
 
-> Coloquei os prints do meu app na pasta entrada. Faça um vídeo de 1 minuto.
+Quanto mais contexto, mais fiel fica o vídeo. Pode misturar à vontade.
 
-> Faça um vídeo do meu sistema parecido com o que está em entrada/exemplo.mp4
+| Você manda | Como | O que o Claude faz |
+|---|---|---|
+| **O código do seu projeto** | `claude --add-dir "caminho/do/projeto"`, ou diga o caminho | Lê para entender as funções, os textos e as cores. Se você deixar, roda com dados de teste e fotografa as telas |
+| **O link do sistema** | cole o endereço | Abre e fotografa as telas. Se tiver login, abre uma janela para **você** entrar |
+| **Prints** | pasta `entrada/` | Usa as imagens e marca o que destacar |
+| **Gravação de tela** | pasta `entrada/` | Extrai os quadros e entende o fluxo |
+| **Documentos** | pasta `entrada/`: PDF, Word, PowerPoint, Excel ou texto | Lê para entender o processo e escrever o roteiro |
+| **Vídeos de referência** | link do YouTube ou arquivo | Assiste, analisa ritmo, estrutura e estilo, e faz o seu parecido. Sem referência, usa o estilo padrão |
 
-Na primeira vez, o Claude instala o que faltar. Você pode mostrar o sistema de três jeitos:
+## Exemplos de pedidos
 
-| O que você manda | O que o Claude faz |
-|---|---|
-| O endereço do sistema | Abre e fotografa as telas. Se tiver login, abre uma janela para **você** entrar |
-| Prints na pasta `entrada/` | Usa as imagens e marca o que destacar |
-| Uma gravação de tela | Extrai os quadros e entende o fluxo |
+> O código do meu sistema está em C:\Projetos\minha-loja. Faça um vídeo de 1 minuto sobre ele.
 
-Antes de montar, ele mostra o roteiro para você aprovar. Depois, é só pedir ajustes em português mesmo: "troque a voz", "tire essa cena", "esse aviso está cobrindo o botão".
+> Faça um pitch do meu sistema (http://localhost:3000) no estilo deste vídeo: https://www.youtube.com/watch?v=...
+
+> Coloquei os prints e o manual na pasta entrada. Quero apresentar para a diretoria.
+
+Antes de montar, o Claude mostra o roteiro para você aprovar. Depois, é só pedir ajustes em português mesmo: "troque a voz", "tire essa cena", "esse aviso está cobrindo o botão".
 
 ## Rodar o exemplo sem o Claude
 
@@ -57,14 +64,15 @@ O vídeo sai em `exemplo/agenda-facil.mp4`.
 
 - O vídeo é montado no seu computador.
 - A narração usa as vozes online da Microsoft (pacote `edge-tts`): **o texto das falas é enviado a esse serviço**.
-- As telas que o Claude abre para montar o vídeo fazem parte da conversa com ele. Prefira dados de teste.
+- O que o Claude lê para montar o vídeo (código, telas, documentos) faz parte da conversa com ele. Prefira dados de teste.
 - As pastas `entrada/` e `projetos/` não vão para o git.
+- Um vídeo de referência é baixado só para a análise e apagado em seguida. Use como inspiração de estilo: o conteúdo continua sendo de quem fez.
 
 ## Estrutura
 
 | Pasta | |
 |---|---|
-| `.claude/skills/video-de-sistema/` | as instruções que o Claude segue e o [formato do roteiro](.claude/skills/video-de-sistema/formato.md) |
-| `motor/` | captura de telas, narração, animação, trilha e montagem |
+| `.claude/skills/gerador-de-pitch/` | as instruções que o Claude segue e o [formato do roteiro](.claude/skills/gerador-de-pitch/formato.md) |
+| `motor/` | captura de telas, leitura de documentos e referências, narração, animação, trilha e montagem |
 | `exemplo/` | um projeto completo, com um sistema fictício |
 | `projetos/` | os seus vídeos |
