@@ -76,3 +76,7 @@ O vídeo sai em `exemplo/agenda-facil.mp4`.
 | `motor/` | captura de telas, leitura de documentos e referências, narração, animação, trilha e montagem |
 | `exemplo/` | um projeto completo, com um sistema fictício |
 | `projetos/` | os seus vídeos |
+
+## Licença
+
+[MIT](LICENSE): use, adapte e distribua à vontade, mantendo o aviso de autoria.

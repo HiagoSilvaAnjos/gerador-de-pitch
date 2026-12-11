@@ -1,6 +1,7 @@
 {
   "name": "gerador-de-pitch",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "exemplo": "node motor/capturar.mjs exemplo && node motor/gerar.mjs exemplo"
